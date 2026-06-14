@@ -98,7 +98,7 @@ public class EditStudentViewModel : ViewModelBase, IDataErrorInfo
         }
         set
         {
-            _pesel = value;
+            _pesel = value?.Trim() ?? string.Empty;
             OnPropertyChanged(nameof(PESEL));
         }
     }
@@ -239,7 +239,7 @@ public class EditStudentViewModel : ViewModelBase, IDataErrorInfo
 
     private bool IsValid()
     {
-        string[] properties = { "Name", "LastName", "PESEL", "BirthDay" };
+        string[] properties = { "Name", "LastName", "PESEL", "BirthDate" };
         foreach (string property in properties)
         {
             if (!string.IsNullOrEmpty(this[property]))
@@ -283,4 +283,5 @@ public class EditStudentViewModel : ViewModelBase, IDataErrorInfo
         }
     }
 }
+
 
