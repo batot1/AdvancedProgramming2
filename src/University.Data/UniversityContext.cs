@@ -20,7 +20,7 @@ namespace University.Data
 
         public DbSet<Student> Students { get; set; } = null!;
 
-        public DbSet<Subject> Subjects { get; set; } = null!;
+        public DbSet<Course> Courses { get; set; } = null!;
 
         public DbSet<Animal> Animals { get; set; } = null!;
 
@@ -40,12 +40,12 @@ namespace University.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Student>().Ignore(s => s.IsSelected);
-            modelBuilder.Entity<Subject>().Ignore(s => s.IsSelected);
+            modelBuilder.Entity<Course>().Ignore(s => s.IsSelected);
             modelBuilder.Entity<Book>().Ignore(b => b.IsSelected);
 
-            modelBuilder.Entity<Subject>()
+            modelBuilder.Entity<Course>()
                 .HasMany(s => s.Books)
-                .WithMany(b => b.Subjects);
+                .WithMany(b => b.Courses);
 
             modelBuilder.Entity<Student>().HasData(
                 new Student
@@ -97,10 +97,10 @@ namespace University.Data
                     Email = "e.nowakowicz@example.com"
                 });
 
-            modelBuilder.Entity<Subject>().HasData(
-                new Subject
+            modelBuilder.Entity<Course>().HasData(
+                new Course
                 {
-                    SubjectId = 1,
+                    CourseId = 1,
                     Name = "Matematyka",
                     Semester = "1",
                     Lecturer = "Michalina Warszawa",
@@ -113,9 +113,9 @@ namespace University.Data
                     Department = "Mathematics",
                     Prerequisites = "None"
                 },
-                new Subject
+                new Course
                 {
-                    SubjectId = 2,
+                    CourseId = 2,
                     Name = "Biologia",
                     Semester = "2",
                     Lecturer = "Halina Katowice",
@@ -128,9 +128,9 @@ namespace University.Data
                     Department = "Biology",
                     Prerequisites = "None"
                 },
-                new Subject
+                new Course
                 {
-                    SubjectId = 3,
+                    CourseId = 3,
                     Name = "Chemia",
                     Semester = "3",
                     Lecturer = "Jan Nowak",
@@ -213,7 +213,7 @@ namespace University.Data
             var data = new
             {
                 Students = Students.ToList(),
-                Subjects = Subjects.ToList(),
+                Courses = Courses.ToList(),
                 Animals = Animals.ToList(),
                 Books = Books.ToList(),
                 FacultyMembers = FacultyMembers.ToList()
@@ -245,7 +245,7 @@ namespace University.Data
             if (data != null)
             {
                 Students.AddRange(data.Students);
-                Subjects.AddRange(data.Subjects);
+                Courses.AddRange(data.Courses);
                 Animals.AddRange(data.Animals);
                 Books.AddRange(data.Books);
                 FacultyMembers.AddRange(data.FacultyMembers);
@@ -257,7 +257,7 @@ namespace University.Data
         {
             public List<Student> Students { get; set; } = new List<Student>();
 
-            public List<Subject> Subjects { get; set; } = new List<Subject>();
+            public List<Course> Courses { get; set; } = new List<Course>();
 
             public List<Animal> Animals { get; set; } = new List<Animal>();
 
@@ -267,3 +267,4 @@ namespace University.Data
         }
     }
 }
+

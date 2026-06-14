@@ -105,3 +105,4 @@ public class AnimalServiceTests
         Assert.IsNotNull(existingAnimal);
     }
 }
+

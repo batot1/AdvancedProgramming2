@@ -157,3 +157,4 @@ public class BooksViewModel : ViewModelBase
         SelectedBook = null;
     }
 }
+

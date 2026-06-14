@@ -106,47 +106,48 @@ public class BookService : IBookService
         }
     }
 
-    public void AssignBookToSubject(long bookId, long subjectId)
+    public void AssignBookToCourse(long bookId, long courseId)
     {
         Book book = _context.Books
-            .Include(b => b.Subjects)
+            .Include(b => b.Courses)
             .First(b => b.BookId == bookId);
 
-        Subject subject = _context.Subjects
+        Course course = _context.Courses
             .Include(s => s.Books)
-            .First(s => s.SubjectId == subjectId);
+            .First(s => s.CourseId == courseId);
 
-        if (book.Subjects == null)
+        if (book.Courses == null)
         {
-            book.Subjects = new List<Subject>();
+            book.Courses = new List<Course>();
         }
 
-        if (!book.Subjects.Any(s => s.SubjectId == subjectId))
+        if (!book.Courses.Any(s => s.CourseId == courseId))
         {
-            book.Subjects.Add(subject);
+            book.Courses.Add(course);
             _context.SaveChanges();
         }
     }
 
-    public void RemoveBookFromSubject(long bookId, long subjectId)
+    public void RemoveBookFromCourse(long bookId, long courseId)
     {
         Book book = _context.Books
-            .Include(b => b.Subjects)
+            .Include(b => b.Courses)
             .First(b => b.BookId == bookId);
 
-        if (book.Subjects == null)
+        if (book.Courses == null)
         {
             return;
         }
 
-        Subject subject = book.Subjects.FirstOrDefault(s => s.SubjectId == subjectId);
+        Course course = book.Courses.FirstOrDefault(s => s.CourseId == courseId);
 
-        if (subject is null)
+        if (course is null)
         {
             return;
         }
 
-        book.Subjects.Remove(subject);
+        book.Courses.Remove(course);
         _context.SaveChanges();
     }
 }
+

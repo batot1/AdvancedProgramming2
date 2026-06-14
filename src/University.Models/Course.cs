@@ -2,9 +2,9 @@
 
 namespace University.Models
 {
-    public class Subject
+    public class Course
     {
-        public long SubjectId { get; set; } = 0;
+        public long CourseId { get; set; } = 0;
 
         public string Name { get; set; } = string.Empty;
 
@@ -35,3 +35,4 @@ namespace University.Models
         public virtual ICollection<Book>? Books { get; set; } = new List<Book>();
     }
 }
+

@@ -143,3 +143,4 @@ public class AnimalsViewModel : ViewModelBase
 
     #endregion // Private Methods
 }
+

@@ -11,3 +11,4 @@ public class DialogService : IDialogService
         return confirmationDialog.ShowDialog();
     }
 }
+

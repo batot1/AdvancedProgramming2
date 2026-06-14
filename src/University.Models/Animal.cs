@@ -9,3 +9,4 @@ public class Animal
     public string Species { get; set; } = string.Empty;    
     public int Age { get; set; } = 0;
 }
+

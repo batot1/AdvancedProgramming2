@@ -29,11 +29,11 @@ public class MainWindowViewModel : ViewModelBase
         set { _animalsSubView = value; OnPropertyChanged(nameof(AnimalsSubView)); }
     }
 
-    private object? _subjectsSubView = null;
-    public object? SubjectsSubView
+    private object? _coursesSubView = null;
+    public object? CoursesSubView
     {
-        get { return _subjectsSubView; }
-        set { _subjectsSubView = value; OnPropertyChanged(nameof(SubjectsSubView)); }
+        get { return _coursesSubView; }
+        set { _coursesSubView = value; OnPropertyChanged(nameof(CoursesSubView)); }
     }
 
     private object? _booksSubView = null;
@@ -80,10 +80,11 @@ public class MainWindowViewModel : ViewModelBase
         }
 
         StudentsSubView = new StudentsViewModel(_context, _dialogService);
-        SubjectsSubView = new SubjectsViewModel(_context, _dialogService);
+        CoursesSubView = new CoursesViewModel(_context, _dialogService);
         AnimalsSubView = new AnimalsViewModel(_context, _dialogService, animalService);
         BooksSubView = new BooksViewModel(_context, bookService);
         FacultyMembersSubView = new FacultyMembersViewModel(_context, facultyMemberService);
         SearchSubView = new SearchViewModel(_context, _dialogService);
     }
 }
+

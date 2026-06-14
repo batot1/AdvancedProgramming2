@@ -160,7 +160,7 @@ public class BookServiceTests
     }
 
     [TestMethod]
-    public void AssignBookToSubject_ShouldCreateManyToManyRelation()
+    public void AssignBookToCourse_ShouldCreateManyToManyRelation()
     {
         using UniversityContext context = CreateContext();
 
@@ -177,7 +177,7 @@ public class BookServiceTests
             Description = "Description"
         };
 
-        var subject = new Subject
+        var course = new Course
         {
             Name = "Programming",
             Semester = "1",
@@ -193,21 +193,21 @@ public class BookServiceTests
         };
 
         context.Books.Add(book);
-        context.Subjects.Add(subject);
+        context.Courses.Add(course);
         context.SaveChanges();
 
-        bookService.AssignBookToSubject(book.BookId, subject.SubjectId);
+        bookService.AssignBookToCourse(book.BookId, course.CourseId);
 
         Book updatedBook = context.Books
-            .Include(b => b.Subjects)
+            .Include(b => b.Courses)
             .Single(b => b.BookId == book.BookId);
 
-        Assert.IsNotNull(updatedBook.Subjects);
-        Assert.IsTrue(updatedBook.Subjects!.Any(s => s.SubjectId == subject.SubjectId));
+        Assert.IsNotNull(updatedBook.Courses);
+        Assert.IsTrue(updatedBook.Courses!.Any(s => s.CourseId == course.CourseId));
     }
 
     [TestMethod]
-    public void RemoveBookFromSubject_ShouldRemoveManyToManyRelation()
+    public void RemoveBookFromCourse_ShouldRemoveManyToManyRelation()
     {
         using UniversityContext context = CreateContext();
 
@@ -224,7 +224,7 @@ public class BookServiceTests
             Description = "Description"
         };
 
-        var subject = new Subject
+        var course = new Course
         {
             Name = "Databases",
             Semester = "2",
@@ -240,17 +240,18 @@ public class BookServiceTests
         };
 
         context.Books.Add(book);
-        context.Subjects.Add(subject);
+        context.Courses.Add(course);
         context.SaveChanges();
 
-        bookService.AssignBookToSubject(book.BookId, subject.SubjectId);
-        bookService.RemoveBookFromSubject(book.BookId, subject.SubjectId);
+        bookService.AssignBookToCourse(book.BookId, course.CourseId);
+        bookService.RemoveBookFromCourse(book.BookId, course.CourseId);
 
         Book updatedBook = context.Books
-            .Include(b => b.Subjects)
+            .Include(b => b.Courses)
             .Single(b => b.BookId == book.BookId);
 
-        Assert.IsNotNull(updatedBook.Subjects);
-        Assert.IsFalse(updatedBook.Subjects!.Any(s => s.SubjectId == subject.SubjectId));
+        Assert.IsNotNull(updatedBook.Courses);
+        Assert.IsFalse(updatedBook.Courses!.Any(s => s.CourseId == course.CourseId));
     }
 }
+

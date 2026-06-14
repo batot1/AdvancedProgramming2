@@ -185,3 +185,4 @@ public class FacultyMembersViewModel : ViewModelBase
         SelectedFacultyMember = null;
     }
 }
+

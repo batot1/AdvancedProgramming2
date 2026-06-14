@@ -11,8 +11,8 @@
         <views:AnimalsView />
     </DataTemplate>
 
-    <DataTemplate DataType="{x:Type viewmodels:SubjectsViewModel}">
-        <views:SubjectsView />
+    <DataTemplate DataType="{x:Type viewmodels:CoursesViewModel}">
+        <views:CoursesView />
     </DataTemplate>
 
     <DataTemplate DataType="{x:Type viewmodels:BooksViewModel}">
@@ -39,12 +39,12 @@
         <views:EditAnimalView />
     </DataTemplate>
 
-    <DataTemplate DataType="{x:Type viewmodels:AddSubjectViewModel}">
-        <views:AddSubjectView />
+    <DataTemplate DataType="{x:Type viewmodels:AddCourseViewModel}">
+        <views:AddCourseView />
     </DataTemplate>
 
-    <DataTemplate DataType="{x:Type viewmodels:EditSubjectViewModel}">
-        <views:EditSubjectView />
+    <DataTemplate DataType="{x:Type viewmodels:EditCourseViewModel}">
+        <views:EditCourseView />
     </DataTemplate>
 
     <DataTemplate DataType="{x:Type viewmodels:SearchViewModel}">
@@ -52,3 +52,4 @@
     </DataTemplate>
 
 </ResourceDictionary>
+

@@ -216,3 +216,4 @@ public abstract class AnimalBaseViewModel : ViewModelBase, IDataErrorInfo
 
     #endregion // Protected Methods
 }
+

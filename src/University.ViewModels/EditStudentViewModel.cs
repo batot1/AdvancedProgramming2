@@ -146,22 +146,22 @@ public class EditStudentViewModel : ViewModelBase, IDataErrorInfo
         }
     }
 
-    private ObservableCollection<Subject>? _assignedSubjects = null;
-    public ObservableCollection<Subject> AssignedSubjects
+    private ObservableCollection<Course>? _assignedCourses = null;
+    public ObservableCollection<Course> AssignedCourses
     {
         get
         {
-            if (_assignedSubjects is null)
+            if (_assignedCourses is null)
             {
-                _assignedSubjects = LoadSubjects();
-                return _assignedSubjects;
+                _assignedCourses = LoadCourses();
+                return _assignedCourses;
             }
-            return _assignedSubjects;
+            return _assignedCourses;
         }
         set
         {
-            _assignedSubjects = value;
-            OnPropertyChanged(nameof(AssignedSubjects));
+            _assignedCourses = value;
+            OnPropertyChanged(nameof(AssignedCourses));
         }
     }
 
@@ -216,7 +216,7 @@ public class EditStudentViewModel : ViewModelBase, IDataErrorInfo
         _student.LastName = LastName;
         _student.PESEL = PESEL;
         _student.BirthDate = BirthDate;
-        _student.Subjects = AssignedSubjects.Where(s => s.IsSelected).ToList();
+        _student.Courses = AssignedCourses.Where(s => s.IsSelected).ToList();
 
         _context.Entry(_student).State = EntityState.Modified;
         _context.SaveChanges();
@@ -230,11 +230,11 @@ public class EditStudentViewModel : ViewModelBase, IDataErrorInfo
         _dialogService = dialogService;
     }
 
-    private ObservableCollection<Subject> LoadSubjects()
+    private ObservableCollection<Course> LoadCourses()
     {
         _context.Database.EnsureCreated();
-        _context.Subjects.Load();
-        return _context.Subjects.Local.ToObservableCollection();
+        _context.Courses.Load();
+        return _context.Courses.Local.ToObservableCollection();
     }
 
     private bool IsValid()
@@ -265,21 +265,22 @@ public class EditStudentViewModel : ViewModelBase, IDataErrorInfo
         this.LastName = _student.LastName;
         this.PESEL = _student.PESEL;
         this.BirthDate = _student.BirthDate;
-        if (_student.Subjects is null)
+        if (_student.Courses is null)
         {
             return;
         }
-        foreach (Subject subject in _student.Subjects)
+        foreach (Course course in _student.Courses)
         {
-            if (subject is not null && AssignedSubjects is not null)
+            if (course is not null && AssignedCourses is not null)
             {
-                var assignedSubject = AssignedSubjects
-                    .FirstOrDefault(s => s.SubjectId == subject.SubjectId);
-                if (assignedSubject is not null)
+                var assignedCourse = AssignedCourses
+                    .FirstOrDefault(s => s.CourseId == course.CourseId);
+                if (assignedCourse is not null)
                 { 
-                    assignedSubject.IsSelected = true;
+                    assignedCourse.IsSelected = true;
                 }
             }
         }
     }
 }
+

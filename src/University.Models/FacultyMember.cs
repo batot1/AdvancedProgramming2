@@ -19,3 +19,4 @@
         public string OfficeRoom { get; set; } = string.Empty;
     }
 }
+

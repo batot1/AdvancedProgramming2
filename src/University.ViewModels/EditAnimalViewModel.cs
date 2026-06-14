@@ -32,3 +32,4 @@ public class EditAnimalViewModel : AnimalBaseViewModel
         Response = "Data Updated";
     }
 }
+

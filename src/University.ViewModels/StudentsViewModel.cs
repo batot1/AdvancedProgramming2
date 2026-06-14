@@ -141,3 +141,4 @@ public class StudentsViewModel : ViewModelBase
         Students = _context.Students.Local.ToObservableCollection();
     }
 }
+

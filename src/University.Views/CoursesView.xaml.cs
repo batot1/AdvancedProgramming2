@@ -3,11 +3,12 @@ using System.Windows.Controls;
 
 namespace University.Views
 {
-    public partial class AddSubjectView : UserControl
+    public partial class CoursesView : UserControl
     {
-        public AddSubjectView()
+        public CoursesView()
         {
             InitializeComponent();
         }
     }
 }
+

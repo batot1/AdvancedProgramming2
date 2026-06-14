@@ -24,7 +24,7 @@
             </TabItem>
 
             <TabItem Header="Courses" Tag="&#xE82D;">
-                <ContentControl Content="{Binding SubjectsSubView}" />
+                <ContentControl Content="{Binding CoursesSubView}" />
             </TabItem>
 
             <TabItem Header="Animals" Tag="&#xE82D;">
@@ -45,3 +45,4 @@
         </TabControl>
     </Grid>
 </Window>
+

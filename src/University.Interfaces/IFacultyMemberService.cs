@@ -25,3 +25,4 @@ public interface IFacultyMemberService
 
     void DeleteFacultyMember(long facultyMemberId);
 }
+

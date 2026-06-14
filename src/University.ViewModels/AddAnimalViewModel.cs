@@ -26,3 +26,4 @@ public class AddAnimalViewModel : AnimalBaseViewModel
         Response = "Data Saved";
     }
 }
+

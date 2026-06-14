@@ -23,7 +23,8 @@ public interface IBookService
 
     void DeleteBook(long bookId);
 
-    void AssignBookToSubject(long bookId, long subjectId);
+    void AssignBookToCourse(long bookId, long courseId);
 
-    void RemoveBookFromSubject(long bookId, long subjectId);
+    void RemoveBookFromCourse(long bookId, long courseId);
 }
+

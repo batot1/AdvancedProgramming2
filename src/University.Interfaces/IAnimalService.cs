@@ -31,3 +31,4 @@ public interface IAnimalService
     /// <param name="animalId">Id of the animal to be deleted</param>
     void DeleteAnimal(long animalId);
 }
+
