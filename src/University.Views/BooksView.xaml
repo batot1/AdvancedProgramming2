@@ -9,15 +9,18 @@
 
         <DataGrid Grid.Column="0"
                   ItemsSource="{Binding Books}"
-                  SelectedItem="{Binding SelectedBook}"
+                  SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  SelectionMode="Single"
                   Margin="0,0,12,0">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding BookId}" Width="60" />
-                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="130" />
+                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="170" />
                 <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
-                <DataGridTextColumn Header="Author" Binding="{Binding Author}" Width="160" />
+                <DataGridTextColumn Header="Author" Binding="{Binding Author}" Width="180" />
                 <DataGridTextColumn Header="Year" Binding="{Binding PublicationYear}" Width="80" />
             </DataGrid.Columns>
         </DataGrid>
@@ -27,22 +30,22 @@
                 <TextBlock Text="Book" FontSize="22" FontWeight="Bold" Margin="0,0,0,12" />
 
                 <TextBlock Text="ISBN" />
-                <TextBox Text="{Binding ISBN, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                <TextBox Text="{Binding ISBN, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
 
                 <TextBlock Text="Title" />
-                <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                <TextBox Text="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
 
                 <TextBlock Text="Author" />
-                <TextBox Text="{Binding Author, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                <TextBox Text="{Binding Author, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
 
                 <TextBlock Text="Publisher" />
-                <TextBox Text="{Binding Publisher, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                <TextBox Text="{Binding Publisher, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
 
                 <TextBlock Text="Publication year" />
-                <TextBox Text="{Binding PublicationYear, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                <TextBox Text="{Binding PublicationYear, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
 
                 <TextBlock Text="Description" />
-                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                <TextBox Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                          AcceptsReturn="True"
                          Height="80"
                          Margin="0,0,0,12" />
@@ -61,4 +64,3 @@
         </ScrollViewer>
     </Grid>
 </UserControl>
-

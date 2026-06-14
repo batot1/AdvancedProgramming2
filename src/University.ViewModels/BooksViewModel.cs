@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 using University.Data;
 using University.Interfaces;
@@ -13,7 +14,16 @@ public class BooksViewModel : ViewModelBase
     private readonly UniversityContext _context;
     private readonly IBookService _bookService;
 
-    public ObservableCollection<Book> Books { get; set; }
+    private ObservableCollection<Book> _books;
+    public ObservableCollection<Book> Books
+    {
+        get { return _books; }
+        set
+        {
+            _books = value;
+            OnPropertyChanged(nameof(Books));
+        }
+    }
 
     private Book? _selectedBook;
     public Book? SelectedBook
@@ -23,6 +33,11 @@ public class BooksViewModel : ViewModelBase
         {
             _selectedBook = value;
             OnPropertyChanged(nameof(SelectedBook));
+
+            if (_selectedBook is not null)
+            {
+                LoadBookToForm(_selectedBook);
+            }
         }
     }
 
@@ -88,7 +103,9 @@ public class BooksViewModel : ViewModelBase
 
         _context.Database.EnsureCreated();
         _context.Books.Load();
-        Books = _context.Books.Local.ToObservableCollection();
+
+        _books = new ObservableCollection<Book>(
+            _context.Books.Local.OrderBy(book => book.BookId));
 
         Add = new RelayCommand(AddBook);
         LoadSelected = new RelayCommand(LoadSelectedBook);
@@ -99,7 +116,15 @@ public class BooksViewModel : ViewModelBase
 
     private void AddBook()
     {
-        _bookService.AddBook(ISBN, Title, Author, Publisher, PublicationYear, Description);
+        _bookService.AddBook(
+            ISBN.Trim(),
+            Title.Trim(),
+            Author.Trim(),
+            Publisher.Trim(),
+            PublicationYear,
+            Description.Trim());
+
+        RefreshBooksGrid();
         ClearForm();
         Response = "Book added";
     }
@@ -112,12 +137,7 @@ public class BooksViewModel : ViewModelBase
             return;
         }
 
-        ISBN = SelectedBook.ISBN;
-        Title = SelectedBook.Title;
-        Author = SelectedBook.Author;
-        Publisher = SelectedBook.Publisher;
-        PublicationYear = SelectedBook.PublicationYear;
-        Description = SelectedBook.Description;
+        LoadBookToForm(SelectedBook);
         Response = "Book loaded";
     }
 
@@ -129,7 +149,16 @@ public class BooksViewModel : ViewModelBase
             return;
         }
 
-        _bookService.EditBook(SelectedBook, ISBN, Title, Author, Publisher, PublicationYear, Description);
+        _bookService.EditBook(
+            SelectedBook,
+            ISBN.Trim(),
+            Title.Trim(),
+            Author.Trim(),
+            Publisher.Trim(),
+            PublicationYear,
+            Description.Trim());
+
+        RefreshBooksGrid();
         Response = "Book updated";
     }
 
@@ -142,8 +171,19 @@ public class BooksViewModel : ViewModelBase
         }
 
         _bookService.DeleteBook(SelectedBook.BookId);
+        RefreshBooksGrid();
         ClearForm();
         Response = "Book deleted";
+    }
+
+    private void LoadBookToForm(Book book)
+    {
+        ISBN = book.ISBN;
+        Title = book.Title;
+        Author = book.Author;
+        Publisher = book.Publisher;
+        PublicationYear = book.PublicationYear;
+        Description = book.Description;
     }
 
     private void ClearForm()
@@ -156,5 +196,10 @@ public class BooksViewModel : ViewModelBase
         Description = string.Empty;
         SelectedBook = null;
     }
-}
 
+    private void RefreshBooksGrid()
+    {
+        Books = new ObservableCollection<Book>(
+            _context.Books.Local.OrderBy(book => book.BookId));
+    }
+}
