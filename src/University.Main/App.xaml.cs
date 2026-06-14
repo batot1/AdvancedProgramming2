@@ -19,12 +19,13 @@ namespace University.Main
         protected override void OnStartup(StartupEventArgs e)
         {
             ServiceCollection serviceCollection = new ServiceCollection();
+
             ConfigureServices(serviceCollection);
 
             ServiceProvider = serviceCollection.BuildServiceProvider();
 
-            // Load data from JSON file if it exists
             var dbContext = ServiceProvider.GetService<UniversityContext>();
+
             if (dbContext != null)
             {
                 dbContext.LoadData("data.json");
@@ -33,9 +34,7 @@ namespace University.Main
             MainWindow mainWindow = ServiceProvider.GetService<MainWindow>();
             mainWindow.Show();
 
-            // Register the OnProcessExit event handler
             AppDomain.CurrentDomain.ProcessExit += OnProcessExit;
-
         }
 
         private void ConfigureServices(ServiceCollection serviceCollection)
@@ -45,29 +44,35 @@ namespace University.Main
                 options.UseInMemoryDatabase("UniversityDb");
                 options.UseLazyLoadingProxies();
             });
+
             serviceCollection.AddSingleton<IDialogService, DialogService>();
             serviceCollection.AddSingleton<IAnimalService, AnimalService>();
+            serviceCollection.AddSingleton<IBookService, BookService>();
+            serviceCollection.AddSingleton<IFacultyMemberService, FacultyMemberService>();
+
             serviceCollection.AddSingleton<MainWindowViewModel>();
             serviceCollection.AddSingleton<MainWindow>();
         }
 
         private void ApplicationDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
-            MessageBox.Show("An unhandled exception just occurred: " + e.Exception.InnerException, "Exception", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(
+                "An unhandled exception just occurred: " + e.Exception.InnerException,
+                "Exception",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+
             e.Handled = true;
         }
 
         private void OnProcessExit(object sender, EventArgs e)
         {
-            // Retrieve the UniversityContext from the service provider
             var dbContext = ServiceProvider.GetService<UniversityContext>();
+
             if (dbContext != null)
             {
-                // Save data to JSON file on application exit
                 dbContext.SaveData("data.json");
             }
         }
-
     }
 }
-

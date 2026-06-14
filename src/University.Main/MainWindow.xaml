@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Icon="Resources/Icon.ico"
-        Title="Student 2000" Height="600" Width="1024" Background="LightGray">
+        Title="Student 2000" Height="600" Width="1200" Background="LightGray">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -14,17 +14,31 @@
             <BooleanToVisibilityConverter x:Key="BoolToVis" />
         </ResourceDictionary>
     </Window.Resources>
+
     <Grid>
-        <TabControl TabStripPlacement="Left" SelectedIndex="{Binding SelectedTab}" ItemContainerStyle="{StaticResource TabPrimaryItem}">
+        <TabControl TabStripPlacement="Left"
+                    SelectedIndex="{Binding SelectedTab}"
+                    ItemContainerStyle="{StaticResource TabPrimaryItem}">
             <TabItem Header="Students" Tag="&#xE779;">
                 <ContentControl Content="{Binding StudentsSubView}" />
             </TabItem>
-            <TabItem Header="Subjects" Tag="&#xE82D;">
+
+            <TabItem Header="Courses" Tag="&#xE82D;">
                 <ContentControl Content="{Binding SubjectsSubView}" />
             </TabItem>
+
             <TabItem Header="Animals" Tag="&#xE82D;">
                 <ContentControl Content="{Binding AnimalsSubView}" />
             </TabItem>
+
+            <TabItem Header="Books" Tag="&#xE8F1;">
+                <ContentControl Content="{Binding BooksSubView}" />
+            </TabItem>
+
+            <TabItem Header="Faculty" Tag="&#xE716;">
+                <ContentControl Content="{Binding FacultyMembersSubView}" />
+            </TabItem>
+
             <TabItem Header="Search" Tag="&#xE773;">
                 <ContentControl Content="{Binding SearchSubView}" />
             </TabItem>
