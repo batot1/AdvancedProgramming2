@@ -78,7 +78,7 @@ public class AnimalService: IAnimalService
     public void DeleteAnimal(long animalId)
     {
 
-        Animal? animal = _context.Animals.Find(animalId);
+        Animal animal = _context.Animals.Find(animalId);
         if (animal is not null)
         {
             bool? dialogResult = _dialogService.Show(animal.Name + " " + animal.Age);
@@ -99,3 +99,4 @@ public class AnimalService: IAnimalService
 
     #endregion // IAnimalService Implementation
 }
+
